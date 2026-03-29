@@ -12,6 +12,7 @@ import { Icon05_AIChip } from '../components/icons/Icon05_AIChip';
 import { Icon06_MachineLearning } from '../components/icons/Icon06_MachineLearning';
 import { Icon07_SyncData } from '../components/icons/Icon07_SyncData';
 import { Icon08_AutomationGear } from '../components/icons/Icon08_AutomationGear';
+import { Icon09_VoiceAssistant } from '../components/icons/Icon09_VoiceAssistant';
 
 interface ShowcaseProps {
   selectedIconId: string;
@@ -34,6 +35,7 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
       case 'ml-flow': return <Icon06_MachineLearning />;
       case 'sync-data': return <Icon07_SyncData />;
       case 'automation-gear': return <Icon08_AutomationGear />;
+      case 'voice-assistant': return <Icon09_VoiceAssistant />;
       default: return (
         // Low Poly Placeholder for Unfinished Icons
         <group position={[0, -0.2, 0]}>

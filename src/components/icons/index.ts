@@ -6,5 +6,6 @@ export { Icon05_AIChip } from './Icon05_AIChip';
 export { Icon06_MachineLearning } from './Icon06_MachineLearning';
 export { Icon07_SyncData } from './Icon07_SyncData';
 export { Icon08_AutomationGear } from './Icon08_AutomationGear';
+export { Icon09_VoiceAssistant } from './Icon09_VoiceAssistant';
 
-// As we build the remaining 22 icons, they will all be seamlessly exported here
+// As we build the remaining 21 icons, they will all be seamlessly exported here
