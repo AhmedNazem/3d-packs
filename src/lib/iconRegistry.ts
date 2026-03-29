@@ -12,7 +12,7 @@ export const ICON_REGISTRY: IconDef[] = [
   { id: 'chatbot', name: '1. AI Chatbot Assistant', category: 'AI / Core', isCompleted: true },
   { id: 'robot-head', name: '2. Robot Head', category: 'AI / Core', isCompleted: true },
   { id: 'neural-net', name: '3. Neural Network', category: 'AI / Core', isCompleted: true },
-  { id: 'ai-brain', name: '4. AI Brain', category: 'AI / Core', isCompleted: false },
+  { id: 'ai-brain', name: '4. AI Brain CPU', category: 'AI / Core', isCompleted: true },
   
   // SaaS / Dashboard Pack
   { id: 'analytics', name: '11. Analytics Dashboard', category: 'SaaS / Dashboard', isCompleted: false },

@@ -1,6 +1,7 @@
 export { Icon01_AIChatbot } from './Icon01_AIChatbot';
 export { Icon02_RobotHead } from './Icon02_RobotHead';
 export { Icon03_NeuralNetwork } from './Icon03_NeuralNetwork';
+export { Icon04_AIBrainCPU } from './Icon04_AIBrainCPU';
 
 // As we build the remaining 27 icons, they will all be seamlessly exported here
 // export { Icon03_NeuralNetwork } from './Icon03_NeuralNetwork';
