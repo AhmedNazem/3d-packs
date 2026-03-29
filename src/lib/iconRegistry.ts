@@ -16,6 +16,7 @@ export const ICON_REGISTRY: IconDef[] = [
   { id: 'ai-chip', name: '5. AI Chip', category: 'AI / Core', isCompleted: true },
   { id: 'ml-flow', name: '6. Machine Learning Flow', category: 'AI / Core', isCompleted: true },
   { id: 'sync-data', name: '7. Sync Data', category: 'AI / Core', isCompleted: true },
+  { id: 'automation-gear', name: '8. Automation Gear', category: 'AI / Core', isCompleted: true },
   
   // SaaS / Dashboard Pack
   { id: 'analytics', name: '11. Analytics Dashboard', category: 'SaaS / Dashboard', isCompleted: false },
