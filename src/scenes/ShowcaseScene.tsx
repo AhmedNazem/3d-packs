@@ -8,6 +8,7 @@ import { Icon01_AIChatbot } from '../components/icons/Icon01_AIChatbot';
 import { Icon02_RobotHead } from '../components/icons/Icon02_RobotHead';
 import { Icon03_NeuralNetwork } from '../components/icons/Icon03_NeuralNetwork';
 import { Icon04_AIBrainCPU } from '../components/icons/Icon04_AIBrainCPU';
+import { Icon05_AIChip } from '../components/icons/Icon05_AIChip';
 
 interface ShowcaseProps {
   selectedIconId: string;
@@ -26,6 +27,7 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
       case 'robot-head': return <Icon02_RobotHead />;
       case 'neural-net': return <Icon03_NeuralNetwork />;
       case 'ai-brain': return <Icon04_AIBrainCPU />;
+      case 'ai-chip': return <Icon05_AIChip />;
       default: return (
         // Low Poly Placeholder for Unfinished Icons
         <group position={[0, -0.2, 0]}>
