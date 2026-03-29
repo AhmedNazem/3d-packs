@@ -1,0 +1,70 @@
+import { Suspense, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { PerformanceMonitor, Environment, OrbitControls, ContactShadows, Float, RoundedBox } from '@react-three/drei';
+import { EffectComposer, Bloom } from '@react-three/postprocessing';
+import { useQualityTier } from '../hooks/useQualityTier';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import { Icon01_AIChatbot } from '../components/icons/Icon01_AIChatbot';
+import { Icon02_RobotHead } from '../components/icons/Icon02_RobotHead';
+import { Icon03_NeuralNetwork } from '../components/icons/Icon03_NeuralNetwork';
+
+interface ShowcaseProps {
+  selectedIconId: string;
+}
+
+export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
+  const initialQuality = useQualityTier();
+  const [quality, setQuality] = useState(initialQuality);
+  const reduced = useReducedMotion();
+ 
+
+  // Dynamic routing based on the selected inventory item
+  const renderIcon = () => {
+    switch(selectedIconId) {
+      case 'chatbot': return <Icon01_AIChatbot />;
+      case 'robot-head': return <Icon02_RobotHead />;
+      case 'neural-net': return <Icon03_NeuralNetwork />;
+      default: return (
+        // Low Poly Placeholder for Unfinished Icons
+        <group position={[0, -0.2, 0]}>
+            <RoundedBox args={[1.5, 1.5, 1.5]} radius={0.2} smoothness={4} castShadow receiveShadow>
+                <meshStandardMaterial color="#1e293b" wireframe />
+            </RoundedBox>
+        </group>
+      );
+    }
+  };
+
+  return (
+    <Canvas
+      gl={{ antialias: quality !== 'low', powerPreference: 'high-performance', alpha: true }}
+      dpr={quality === 'low' ? 0.75 : [1, 2]}
+      camera={{ fov: 45, near: 0.1, far: 100, position: [5, 4, 6] }} // 3/4 Isometric Perspective locked
+      frameloop={reduced ? 'demand' : 'always'}
+    >
+      <Suspense fallback={null}>
+        <Float speed={reduced ? 0 : 2} rotationIntensity={0.15} floatIntensity={0.6}>
+          {renderIcon()}
+        </Float>
+
+        <ContactShadows position={[0, -1.8, 0]} opacity={0.65} scale={12} blur={2.5} far={4} color="#000000" />
+        <Environment preset="studio" environmentIntensity={0.7} />
+        
+        <ambientLight intensity={0.4} />
+        <directionalLight position={[5, 8, 5]} intensity={1.5} color="#fff1e6" castShadow />
+        <directionalLight position={[-5, 4, -5]} intensity={0.5} color="#e0fbfc" />
+
+        {quality !== 'low' && (
+          <EffectComposer>
+            <Bloom luminanceThreshold={0.6} mipmapBlur intensity={1.5} />
+          </EffectComposer>
+        )}
+      </Suspense>
+
+      <OrbitControls autoRotate={!reduced} autoRotateSpeed={0.5} enableZoom={true} enablePan={false} maxPolarAngle={Math.PI / 1.8} />
+      <PerformanceMonitor onDecline={() => setQuality('low')} />
+    </Canvas>
+  );
+}
+
+export default ShowcaseScene;

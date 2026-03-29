@@ -1,0 +1,29 @@
+export type IconCategory = 'AI / Core' | 'SaaS / Dashboard' | 'Security' | 'Data / Business';
+
+export interface IconDef {
+  id: string;
+  name: string;
+  category: IconCategory;
+  isCompleted: boolean;
+}
+
+export const ICON_REGISTRY: IconDef[] = [
+  // AI / Core Pack
+  { id: 'chatbot', name: '1. AI Chatbot Assistant', category: 'AI / Core', isCompleted: true },
+  { id: 'robot-head', name: '2. Robot Head', category: 'AI / Core', isCompleted: true },
+  { id: 'neural-net', name: '3. Neural Network', category: 'AI / Core', isCompleted: true },
+  { id: 'ai-brain', name: '4. AI Brain', category: 'AI / Core', isCompleted: false },
+  
+  // SaaS / Dashboard Pack
+  { id: 'analytics', name: '11. Analytics Dashboard', category: 'SaaS / Dashboard', isCompleted: false },
+  { id: 'user-profile', name: '12. User Profile', category: 'SaaS / Dashboard', isCompleted: false },
+  { id: 'notification-bell', name: '13. Notification Bell', category: 'SaaS / Dashboard', isCompleted: false },
+  
+  // Security Pack
+  { id: 'secure-shield', name: '21. Secure Shield', category: 'Security', isCompleted: false },
+  { id: 'lock-system', name: '22. Lock System', category: 'Security', isCompleted: false },
+
+  // Data / Business Pack
+  { id: 'bar-chart', name: '26. Bar Chart', category: 'Data / Business', isCompleted: false },
+  { id: 'pie-chart', name: '27. Pie Chart', category: 'Data / Business', isCompleted: false },
+];
