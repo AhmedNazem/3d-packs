@@ -10,6 +10,7 @@ import { Icon03_NeuralNetwork } from '../components/icons/Icon03_NeuralNetwork';
 import { Icon04_AIBrainCPU } from '../components/icons/Icon04_AIBrainCPU';
 import { Icon05_AIChip } from '../components/icons/Icon05_AIChip';
 import { Icon06_MachineLearning } from '../components/icons/Icon06_MachineLearning';
+import { Icon07_SyncData } from '../components/icons/Icon07_SyncData';
 
 interface ShowcaseProps {
   selectedIconId: string;
@@ -30,6 +31,7 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
       case 'ai-brain': return <Icon04_AIBrainCPU />;
       case 'ai-chip': return <Icon05_AIChip />;
       case 'ml-flow': return <Icon06_MachineLearning />;
+      case 'sync-data': return <Icon07_SyncData />;
       default: return (
         // Low Poly Placeholder for Unfinished Icons
         <group position={[0, -0.2, 0]}>

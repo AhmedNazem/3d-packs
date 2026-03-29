@@ -111,7 +111,7 @@ Each icon must follow the same visual system to ensure consistency and high qual
 4. AI brain as a CPU
 5. AI chip
 6. Machine learning flow
-7. Data pipeline
+7. Data Sync
 8. Automation gear
 9. Voice assistant
 10. AI cloud
