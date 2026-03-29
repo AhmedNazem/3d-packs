@@ -61,6 +61,20 @@ Each icon must follow the same visual system to ensure consistency and high qual
 - Smooth surfaces
 - No over-detailing
 
+### 📱 Responsive Design Rules
+
+- **Desktop (>768px):** Fixed left sidebar (300px), full-screen 3D canvas behind it
+- **Mobile (≤768px):** Sidebar collapses into a bottom drawer with slide-up/down animation
+- **Touch events:** OrbitControls must support pinch-to-zoom and rotate on touch devices
+- **Viewport height:** Use `100dvh` (dynamic viewport height) to avoid mobile address bar overflow
+- **Font scaling:** Minimum touch target 44×44px for all interactive elements on mobile
+- **Canvas DPR:** Cap at 2 on all devices, auto-downgrade to 0.75 on low-tier mobile GPUs
+- **Icon grid (mobile):** 2-column grid layout for icon selection in the bottom drawer
+- **Auto-close drawer:** Selecting an icon on mobile auto-closes the drawer to reveal the 3D scene
+- **Category tabs (mobile):** Horizontal scrollable category tabs at the top of the drawer
+- **Backdrop overlay:** Semi-transparent overlay behind open drawer, tap to dismiss
+- **No horizontal scroll:** Ensure no content causes horizontal overflow on any viewport
+
 ---
 
 ## 🧠 Base Style Prompt
