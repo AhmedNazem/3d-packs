@@ -18,6 +18,7 @@ export const ICON_REGISTRY: IconDef[] = [
   { id: 'sync-data', name: '7. Sync Data', category: 'AI / Core', isCompleted: true },
   { id: 'automation-gear', name: '8. Automation Gear', category: 'AI / Core', isCompleted: true },
   { id: 'voice-assistant', name: '9. Voice Assistant', category: 'AI / Core', isCompleted: true },
+  { id: 'ai-cloud', name: '10. AI Cloud Model', category: 'AI / Core', isCompleted: true },
   
   // SaaS / Dashboard Pack
   { id: 'analytics', name: '11. Analytics Dashboard', category: 'SaaS / Dashboard', isCompleted: false },
