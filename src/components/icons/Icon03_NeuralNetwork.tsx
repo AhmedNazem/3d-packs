@@ -1,138 +1,167 @@
-import { useRef, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { Sphere, Cylinder } from '@react-three/drei';
-import * as THREE from 'three';
-import type { IconProps } from '../../types/icon';
+import { useRef, useMemo, useEffect } from "react";
+import { useFrame } from "@react-three/fiber";
+import * as THREE from "three";
 
-/** Positions for network layers: input (3), hidden (4), output (2) */
-const LAYER_POSITIONS: [number, number, number][][] = [
-  // Input layer (x = -1.0)
-  [[-1.0, 0.5, 0], [-1.0, 0, 0], [-1.0, -0.5, 0]],
-  // Hidden layer (x = 0)
-  [[0, 0.75, 0], [0, 0.25, 0], [0, -0.25, 0], [0, -0.75, 0]],
-  // Output layer (x = 1.0)
-  [[1.0, 0.25, 0], [1.0, -0.25, 0]],
-];
+import type { IconProps } from "../../types/icon";
+import { generateNeuralTopology, NEURAL_LAYERS } from "../../lib/neuralTopology";
+import { createDataFlowMaterial } from "../../shaders/NeuralNetworkShader";
+import { BasePlatform } from "../objects/BasePlatform";
 
-/** Pre-compute all connections between adjacent layers */
-function buildConnections() {
-  const conns: { from: [number, number, number]; to: [number, number, number] }[] = [];
-  for (let l = 0; l < LAYER_POSITIONS.length - 1; l++) {
-    for (const from of LAYER_POSITIONS[l]) {
-      for (const to of LAYER_POSITIONS[l + 1]) {
-        conns.push({ from, to });
-      }
-    }
-  }
-  return conns;
-}
-
-/** A single edge cylinder between two node positions */
-function Edge({ from, to, color }: {
-  from: [number, number, number];
-  to: [number, number, number];
-  color: string;
-}) {
-  const mid = useMemo<[number, number, number]>(() => [
-    (from[0] + to[0]) / 2,
-    (from[1] + to[1]) / 2,
-    (from[2] + to[2]) / 2,
-  ], [from, to]);
-
-  const length = useMemo(() => {
-    const dx = to[0] - from[0];
-    const dy = to[1] - from[1];
-    const dz = to[2] - from[2];
-    return Math.sqrt(dx * dx + dy * dy + dz * dz);
-  }, [from, to]);
-
-  const rotation = useMemo(() => {
-    const dir = new THREE.Vector3(
-      to[0] - from[0],
-      to[1] - from[1],
-      to[2] - from[2],
-    ).normalize();
-    const quat = new THREE.Quaternion().setFromUnitVectors(
-      new THREE.Vector3(0, 1, 0),
-      dir,
-    );
-    const euler = new THREE.Euler().setFromQuaternion(quat);
-    return [euler.x, euler.y, euler.z] as [number, number, number];
-  }, [from, to]);
-
-  return (
-    <Cylinder args={[0.02, 0.02, length, 6]} position={mid} rotation={rotation}>
-      <meshStandardMaterial color={color} roughness={0.3} metalness={0.6} opacity={0.5} transparent />
-    </Cylinder>
-  );
-}
-
+/**
+ * Icon 03: Neural Network
+ * A premium, volumetric 3D network topology with data flow animation.
+ * Features instanced rendering for performance and a sci-fi pedestal.
+ * 
+ * Best Practices Included:
+ * - Separated math (topology) from UI
+ * - Reusable BasePlatform component
+ * - Modular shader materials
+ * - Ref-based state to satisfy React Compiler
+ */
 export function Icon03_NeuralNetwork({
-  primaryColor = '#0ea5e9',
-  accentColor = '#d946ef',
+  primaryColor = "#0ea5e9",
+  accentColor = "#d946ef",
   scale = 1,
   animationIntensity = 1,
 }: IconProps) {
-  const nodeRefs = useRef<(THREE.MeshPhysicalMaterial | null)[]>([]);
-  const connections = useMemo(() => buildConnections(), []);
+  const groupRef = useRef<THREE.Group>(null);
+  const linesRef = useRef<THREE.LineSegments>(null);
+  const coreRef = useRef<THREE.InstancedMesh>(null);
+  const glassRef = useRef<THREE.InstancedMesh>(null);
+  
+  // Mutable Object3D for matrix calculations (Ref-based for React 19 safety)
+  const tempObject = useRef(new THREE.Object3D());
 
-  useFrame((state) => {
-    const t = state.clock.elapsedTime * 2 * animationIntensity;
-    nodeRefs.current.forEach((mat, i) => {
-      if (mat) {
-        // Each node pulses at a slightly offset phase for a cascading "thinking" effect
-        mat.emissiveIntensity = 2 + Math.sin(t + i * 0.7) * 1.5;
-      }
+  // 1. Initialize Network Topology
+  const { positions, linePoints, layerIndices } = useMemo(
+    () => generateNeuralTopology(),
+    [],
+  );
+
+  // 2. Initialize Geometries & Materials
+  const linesGeometry = useMemo(() => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(linePoints), 3));
+    geo.computeBoundingSphere();
+    return geo;
+  }, [linePoints]);
+
+  const linesMaterial = useMemo(
+    () => createDataFlowMaterial(primaryColor, accentColor),
+    [primaryColor, accentColor]
+  );
+
+  const nodeGeo = useMemo(() => new THREE.IcosahedronGeometry(1, 2), []);
+  const coreMat = useMemo(() => new THREE.MeshBasicMaterial({ toneMapped: false }), []);
+  const glassMat = useMemo(() => new THREE.MeshStandardMaterial({
+    roughness: 0.1,
+    metalness: 0.2,
+    transparent: true,
+    opacity: 0.4,
+    color: "#ffffff",
+    emissive: "#ffffff",
+    emissiveIntensity: 0.2,
+  }), []);
+
+  // 3. Pre-seed Core Colors (Preventing Infinity Glitch)
+  const colorArray = useMemo(() => {
+    const colors = new Float32Array(positions.length * 3);
+    const cPrimary = new THREE.Color(primaryColor);
+    const cAccent = new THREE.Color(accentColor);
+    const cOutput = new THREE.Color("#38bdf8");
+
+    positions.forEach((_, i) => {
+      const layerIdx = layerIndices[i];
+      // Clone before modifying to avoid exponential multiplication bug
+      const nodeColor = (
+        layerIdx === 3 ? cOutput : 
+        (layerIdx === 1 || layerIdx === 2 ? cAccent : cPrimary)
+      ).clone().multiplyScalar(2.0);
+
+      colors[i * 3] = nodeColor.r;
+      colors[i * 3 + 1] = nodeColor.g;
+      colors[i * 3 + 2] = nodeColor.b;
     });
+    return colors;
+  }, [positions, layerIndices, primaryColor, accentColor]);
+
+  // Apply colors to InstancedMesh once on mount/color change
+  useEffect(() => {
+    const mesh = coreRef.current;
+    if (!mesh) return;
+    const c = new THREE.Color();
+    positions.forEach((_, i) => {
+      const start = i * 3;
+      c.setRGB(colorArray[start], colorArray[start + 1], colorArray[start + 2]);
+      mesh.setColorAt(i, c);
+    });
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  }, [positions, colorArray]);
+
+  // 4. Animation Loop
+  useFrame((state) => {
+    const t = state.clock.elapsedTime * animationIntensity;
+
+    // Gently float/rotate the entire network
+    if (groupRef.current) {
+      groupRef.current.rotation.y = Math.sin(t * 0.15) * 0.15;
+      groupRef.current.position.y = Math.sin(t * 0.6) * 0.05 + 0.1;
+    }
+
+    // Sync uTime uniform via ref
+    if (linesRef.current) {
+      const mat = linesRef.current.material as THREE.ShaderMaterial;
+      if (mat?.uniforms?.uTime) {
+        mat.uniforms.uTime.value = t;
+      }
+    }
+
+    // Animate core pulsing (Instance Rendering)
+    if (coreRef.current && glassRef.current) {
+      positions.forEach((pos, i) => {
+        const phase = pos[0] * 1.5 - t * 4.0 + pos[1] * pos[2] * 3.0;
+        const pulse = Math.max(0, Math.sin(phase));
+        const layerIdx = layerIndices[i];
+        
+        const baseScale = NEURAL_LAYERS[layerIdx].isLarge ? 0.07 : 0.05;
+        const activeScale = baseScale * (1 + pulse * 0.25);
+
+        // Core
+        tempObject.current.position.set(pos[0], pos[1], pos[2]);
+        tempObject.current.scale.set(activeScale, activeScale, activeScale);
+        tempObject.current.updateMatrix();
+        coreRef.current!.setMatrixAt(i, tempObject.current.matrix);
+
+        // Glass Shell
+        const glassScale = activeScale * 1.5;
+        tempObject.current.scale.set(glassScale, glassScale, glassScale);
+        tempObject.current.updateMatrix();
+        glassRef.current!.setMatrixAt(i, tempObject.current.matrix);
+      });
+      coreRef.current.instanceMatrix.needsUpdate = true;
+      glassRef.current.instanceMatrix.needsUpdate = true;
+    }
   });
 
-  // Determine node colors: input=primary, hidden=accent, output=mix
-  const getNodeColor = (layerIdx: number) => {
-    if (layerIdx === 0) return primaryColor;
-    if (layerIdx === 1) return accentColor;
-    return '#38bdf8'; // Output nodes — cyan accent
-  };
-
   return (
-    <group position={[0, -0.1 * scale, 0]} scale={scale}>
-      {/* ── Edges (connections between nodes) ── */}
-      {connections.map((conn, i) => (
-        <Edge key={`edge-${i}`} from={conn.from} to={conn.to} color={primaryColor} />
-      ))}
+    <group position={[0, -0.2 * scale, 0]} scale={scale}>
+      {/* Network Logic Group */}
+      <group ref={groupRef}>
+        <lineSegments
+          ref={linesRef}
+          geometry={linesGeometry}
+          material={linesMaterial}
+        />
+        <instancedMesh ref={coreRef} args={[nodeGeo, coreMat, positions.length]} />
+        <instancedMesh ref={glassRef} args={[nodeGeo, glassMat, positions.length]} />
+      </group>
 
-      {/* ── Nodes (spheres) ── */}
-      {LAYER_POSITIONS.map((layer, layerIdx) =>
-        layer.map((pos, nodeIdx) => {
-          const globalIdx = LAYER_POSITIONS.slice(0, layerIdx)
-            .reduce((sum, l) => sum + l.length, 0) + nodeIdx;
-          const color = getNodeColor(layerIdx);
-          const isLarge = layerIdx === 1; // Hidden layer nodes are bigger
-
-          return (
-            <Sphere
-              key={`node-${layerIdx}-${nodeIdx}`}
-              args={[isLarge ? 0.14 : 0.11, 32, 32]}
-              position={pos}
-            >
-              <meshPhysicalMaterial
-                ref={(el) => { nodeRefs.current[globalIdx] = el; }}
-                color={color}
-                emissive={color}
-                emissiveIntensity={2.5}
-                toneMapped={false}
-                roughness={0.2}
-                metalness={0.3}
-              />
-            </Sphere>
-          );
-        })
-      )}
-
-      {/* ── Subtle base platform ── */}
-      <mesh position={[0, -0.85, 0]} receiveShadow>
-        <cylinderGeometry args={[1.3, 1.4, 0.08, 32]} />
-        <meshStandardMaterial color="#0f172a" roughness={0.15} metalness={0.1} />
-      </mesh>
+      {/* Shared Platform */}
+      <BasePlatform 
+        primaryColor={primaryColor} 
+        accentColor={accentColor} 
+        animationIntensity={animationIntensity}
+      />
     </group>
   );
 }

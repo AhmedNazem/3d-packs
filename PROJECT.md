@@ -108,7 +108,7 @@ Each icon must follow the same visual system to ensure consistency and high qual
 1. AI chatbot assistant
 2. Robot head
 3. Neural network
-4. AI brain
+4. AI brain as a CPU
 5. AI chip
 6. Machine learning flow
 7. Data pipeline
@@ -165,7 +165,9 @@ To ensure this project appeals to developers and UI designers, the codebase is s
 2. **/components/icons:** The actual digital product containing the 30 standardized R3F icons.
 
 ### 🎛️ Standardized API (IconProps)
+
 Every 3D component in the pack implements a strict TypeScript interface (`IconProps`), allowing buyers to instantly re-theme the assets to fit their brand dynamically via props:
+
 - `primaryColor` & `accentColor`: Modifies the glossy body and glowing nodes.
 - `scale` & `wobbleIntensity`: Easy controls for sizing and floating animations.
 
