@@ -31,6 +31,7 @@ import { Icon17_EmailInbox } from "../components/icons/Icon17_EmailInbox";
 import {
   Icon18_TeamCollaboration,
   Icon19_TaskChecklist,
+  Icon20_FileUpload,
 } from "../components/icons";
 
 interface ShowcaseProps {
@@ -83,6 +84,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon18_TeamCollaboration />;
       case "task-checklist":
         return <Icon19_TaskChecklist />;
+      case "file-upload":
+        return <Icon20_FileUpload />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons

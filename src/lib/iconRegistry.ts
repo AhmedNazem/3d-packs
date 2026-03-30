@@ -129,6 +129,12 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "SaaS / Dashboard",
     isCompleted: true,
   },
+  {
+    id: "file-upload",
+    name: "20. File Upload",
+    category: "SaaS / Dashboard",
+    isCompleted: true,
+  },
 
   // Security Pack
   {
