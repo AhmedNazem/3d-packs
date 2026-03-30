@@ -121,8 +121,8 @@ Each icon must follow the same visual system to ensure consistency and high qual
 11. Analytics dashboard
 12. User profile
 13. Notification bell
-14. Settings gear
-15. Dashboard panel
+14. Sliders Control sliders volume / controls
+15. Widget Card
 16. Calendar
 17. Email inbox
 18. Team collaboration

@@ -24,6 +24,7 @@ import { Icon10_AICloudModel } from "../components/icons/Icon10_AICloudModel";
 import { Icon11_AnalyticsDashboard } from "../components/icons/Icon11_AnalyticsDashboard";
 import { Icon12_UserProfile } from "../components/icons/Icon12_UserProfile";
 import { Icon13_NotificationBell } from "../components/icons/Icon13_NotificationBell";
+import { Icon14_SlidersControl } from "../components/icons/Icon14_SlidersControl";
 
 interface ShowcaseProps {
   selectedIconId: string;
@@ -63,6 +64,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon12_UserProfile />;
       case "notification-bell":
         return <Icon13_NotificationBell />;
+      case "sliders-control":
+        return <Icon14_SlidersControl />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons

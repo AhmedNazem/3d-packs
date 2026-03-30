@@ -11,5 +11,6 @@ export { Icon10_AICloudModel } from './Icon10_AICloudModel';
 export { Icon11_AnalyticsDashboard } from './Icon11_AnalyticsDashboard';
 export { Icon12_UserProfile } from './Icon12_UserProfile';
 export { Icon13_NotificationBell } from './Icon13_NotificationBell';
+export { Icon14_SlidersControl } from './Icon14_SlidersControl';
 
 // As we build the remaining 17 icons, they will all be seamlessly exported here
