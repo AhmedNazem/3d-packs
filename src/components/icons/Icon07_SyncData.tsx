@@ -9,24 +9,26 @@ import { BasePlatform } from "../objects/BasePlatform";
 /**
  * SyncArrow: A modular 3D arrow that perfectly aligns its head to its circular path.
  */
-function SyncArrow({ 
-  radius, 
-  thickness, 
-  arc, 
-  color 
-}: { 
-  radius: number; 
-  thickness: number; 
-  arc: number; 
+function SyncArrow({
+  radius,
+  thickness,
+  arc,
+  color,
+}: {
+  radius: number;
+  thickness: number;
+  arc: number;
   color: string;
 }) {
   // Arrowhead math: For Clockwise (CW) motion, the leading edge is at the start of the arc (0 rad).
   // This makes the arrow "pull" the trail behind it.
   const x = radius;
   const y = 0;
-  
-  // Tangent at 0 for CW motion is [0, -1, 0].
-  // Since the cone points at [0, 1, 0] by default, we rotate it by PI to point exactly down.
+
+  // Tangent at 0 for CCW motion is [0, 1, 0].
+  // Since the cone points at [0, 1, 0] by default, we rotate it by PI to point exactly down
+  // for a "pulling" animation in CCW or CW depending on the intended leading edge.
+  // The user confirmed the arrows were "normal" before, so we revert this to Math.PI.
   const rotationZ = Math.PI;
 
   return (
@@ -34,11 +36,11 @@ function SyncArrow({
       {/* The Curved Body (Arc) */}
       <mesh>
         <torusGeometry args={[radius, thickness, 16, 100, arc]} />
-        <meshPhysicalMaterial 
-          color={color} 
-          roughness={0.1} 
-          metalness={0.9} 
-          emissive={color} 
+        <meshPhysicalMaterial
+          color={color}
+          roughness={0.1}
+          metalness={0.9}
+          emissive={color}
           emissiveIntensity={0.8}
           clearcoat={1}
           clearcoatRoughness={0.05}
@@ -46,16 +48,13 @@ function SyncArrow({
       </mesh>
 
       {/* The Arrowhead */}
-      <mesh 
-        position={[x, y, 0]} 
-        rotation={[0, 0, rotationZ]}
-      >
+      <mesh position={[x, y, 0]} rotation={[0, 0, rotationZ]}>
         <coneGeometry args={[thickness * 2.6, thickness * 5.2, 32]} />
-        <meshPhysicalMaterial 
-          color={color} 
-          roughness={0.1} 
-          metalness={0.9} 
-          emissive={color} 
+        <meshPhysicalMaterial
+          color={color}
+          roughness={0.1}
+          metalness={0.9}
+          emissive={color}
           emissiveIntensity={0.8}
           clearcoat={1}
         />
@@ -80,9 +79,9 @@ export function Icon07_SyncData({
   useFrame((state) => {
     const t = state.clock.elapsedTime * animationIntensity;
 
-    // 1. Rotate Sync Arrows (CW: Left-to-Right in front)
+    // 1. Rotate Sync Arrows (Forward "Sync" direction)
     if (arrowGroupRef.current && !reducedMotion) {
-      arrowGroupRef.current.rotation.y = -t * 1.8;
+      arrowGroupRef.current.rotation.y = t * 1.8;
     }
 
     // 2. Pulse Core Emissive Intensity
