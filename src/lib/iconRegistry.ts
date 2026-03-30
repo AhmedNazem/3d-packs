@@ -117,6 +117,12 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "SaaS / Dashboard",
     isCompleted: true,
   },
+  {
+    id: "team-collaboration",
+    name: "18. Team Collaboration",
+    category: "SaaS / Dashboard",
+    isCompleted: true,
+  },
 
   // Security Pack
   {
