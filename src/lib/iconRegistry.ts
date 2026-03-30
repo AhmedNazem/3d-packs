@@ -21,7 +21,7 @@ export const ICON_REGISTRY: IconDef[] = [
   { id: 'ai-cloud', name: '10. AI Cloud Model', category: 'AI / Core', isCompleted: true },
   
   // SaaS / Dashboard Pack
-  { id: 'analytics', name: '11. Analytics Dashboard', category: 'SaaS / Dashboard', isCompleted: false },
+  { id: 'analytics', name: '11. Analytics Dashboard', category: 'SaaS / Dashboard', isCompleted: true },
   { id: 'user-profile', name: '12. User Profile', category: 'SaaS / Dashboard', isCompleted: false },
   { id: 'notification-bell', name: '13. Notification Bell', category: 'SaaS / Dashboard', isCompleted: false },
   

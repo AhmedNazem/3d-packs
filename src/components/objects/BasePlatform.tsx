@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface BasePlatformProps {
   primaryColor: string;
@@ -19,8 +20,10 @@ export function BasePlatform({
 }: BasePlatformProps) {
   const ringRef1 = useRef<THREE.Mesh>(null);
   const ringRef2 = useRef<THREE.Mesh>(null);
+  const reducedMotion = useReducedMotion();
 
   useFrame((state) => {
+    if (reducedMotion) return;
     const t = state.clock.elapsedTime * animationIntensity;
     
     // Animate rings
