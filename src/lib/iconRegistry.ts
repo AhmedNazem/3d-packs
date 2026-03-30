@@ -111,6 +111,12 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "SaaS / Dashboard",
     isCompleted: true,
   },
+  {
+    id: "email-inbox",
+    name: "17. Email Inbox",
+    category: "SaaS / Dashboard",
+    isCompleted: true,
+  },
 
   // Security Pack
   {
