@@ -10,5 +10,6 @@ export { Icon09_VoiceAssistant } from './Icon09_VoiceAssistant';
 export { Icon10_AICloudModel } from './Icon10_AICloudModel';
 export { Icon11_AnalyticsDashboard } from './Icon11_AnalyticsDashboard';
 export { Icon12_UserProfile } from './Icon12_UserProfile';
+export { Icon13_NotificationBell } from './Icon13_NotificationBell';
 
-// As we build the remaining 18 icons, they will all be seamlessly exported here
+// As we build the remaining 17 icons, they will all be seamlessly exported here

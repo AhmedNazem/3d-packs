@@ -23,6 +23,7 @@ import { Icon09_VoiceAssistant } from "../components/icons/Icon09_VoiceAssistant
 import { Icon10_AICloudModel } from "../components/icons/Icon10_AICloudModel";
 import { Icon11_AnalyticsDashboard } from "../components/icons/Icon11_AnalyticsDashboard";
 import { Icon12_UserProfile } from "../components/icons/Icon12_UserProfile";
+import { Icon13_NotificationBell } from "../components/icons/Icon13_NotificationBell";
 
 interface ShowcaseProps {
   selectedIconId: string;
@@ -60,6 +61,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon11_AnalyticsDashboard />;
       case "user-profile":
         return <Icon12_UserProfile />;
+      case "notification-bell":
+        return <Icon13_NotificationBell />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons

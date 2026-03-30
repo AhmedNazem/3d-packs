@@ -23,7 +23,7 @@ export const ICON_REGISTRY: IconDef[] = [
   // SaaS / Dashboard Pack
   { id: 'analytics', name: '11. Analytics Dashboard', category: 'SaaS / Dashboard', isCompleted: true },
   { id: 'user-profile', name: '12. User Profile', category: 'SaaS / Dashboard', isCompleted: true },
-  { id: 'notification-bell', name: '13. Notification Bell', category: 'SaaS / Dashboard', isCompleted: false },
+  { id: 'notification-bell', name: '13. Notification Bell', category: 'SaaS / Dashboard', isCompleted: true },
   
   // Security Pack
   { id: 'secure-shield', name: '21. Secure Shield', category: 'Security', isCompleted: false },
