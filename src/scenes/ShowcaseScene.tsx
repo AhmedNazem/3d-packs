@@ -26,6 +26,7 @@ import { Icon12_UserProfile } from "../components/icons/Icon12_UserProfile";
 import { Icon13_NotificationBell } from "../components/icons/Icon13_NotificationBell";
 import { Icon14_SlidersControl } from "../components/icons/Icon14_SlidersControl";
 import { Icon15_WidgetCard } from "../components/icons/Icon15_WidgetCard";
+import { Icon16_Calendar } from "../components/icons/Icon16_Calendar";
 
 interface ShowcaseProps {
   selectedIconId: string;
@@ -69,6 +70,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon14_SlidersControl />;
       case "widget-card":
         return <Icon15_WidgetCard />;
+      case "calendar":
+        return <Icon16_Calendar />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons

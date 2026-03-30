@@ -13,5 +13,6 @@ export { Icon12_UserProfile } from './Icon12_UserProfile';
 export { Icon13_NotificationBell } from './Icon13_NotificationBell';
 export { Icon14_SlidersControl } from './Icon14_SlidersControl';
 export { Icon15_WidgetCard } from './Icon15_WidgetCard';
+export { Icon16_Calendar } from './Icon16_Calendar';
 
-// As we build the remaining 17 icons, they will all be seamlessly exported here
+// As we build the remaining 14 icons, they will all be seamlessly exported here

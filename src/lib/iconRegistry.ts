@@ -105,6 +105,12 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "SaaS / Dashboard",
     isCompleted: true,
   },
+  {
+    id: "calendar",
+    name: "16. Calendar",
+    category: "SaaS / Dashboard",
+    isCompleted: true,
+  },
 
   // Security Pack
   {
