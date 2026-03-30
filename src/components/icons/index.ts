@@ -9,5 +9,6 @@ export { Icon08_AutomationGear } from './Icon08_AutomationGear';
 export { Icon09_VoiceAssistant } from './Icon09_VoiceAssistant';
 export { Icon10_AICloudModel } from './Icon10_AICloudModel';
 export { Icon11_AnalyticsDashboard } from './Icon11_AnalyticsDashboard';
+export { Icon12_UserProfile } from './Icon12_UserProfile';
 
-// As we build the remaining 19 icons, they will all be seamlessly exported here
+// As we build the remaining 18 icons, they will all be seamlessly exported here
