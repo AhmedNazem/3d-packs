@@ -28,7 +28,10 @@ import { Icon14_SlidersControl } from "../components/icons/Icon14_SlidersControl
 import { Icon15_WidgetCard } from "../components/icons/Icon15_WidgetCard";
 import { Icon16_Calendar } from "../components/icons/Icon16_Calendar";
 import { Icon17_EmailInbox } from "../components/icons/Icon17_EmailInbox";
-import { Icon18_TeamCollaboration } from "../components/icons";
+import {
+  Icon18_TeamCollaboration,
+  Icon19_TaskChecklist,
+} from "../components/icons";
 
 interface ShowcaseProps {
   selectedIconId: string;
@@ -78,6 +81,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon17_EmailInbox />;
       case "team-collaboration":
         return <Icon18_TeamCollaboration />;
+      case "task-checklist":
+        return <Icon19_TaskChecklist />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons

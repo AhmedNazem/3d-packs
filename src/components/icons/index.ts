@@ -16,4 +16,5 @@ export { Icon15_WidgetCard } from "./Icon15_WidgetCard";
 export { Icon16_Calendar } from "./Icon16_Calendar";
 export { Icon17_EmailInbox } from "./Icon17_EmailInbox";
 export { Icon18_TeamCollaboration } from "./Icon18_TeamCollaboration";
-// As we build the remaining 13 icons, they will all be seamlessly exported here
+export { Icon19_TaskChecklist } from "./Icon19_TaskChecklist";
+// As we build the remaining 12 icons, they will all be seamlessly exported here

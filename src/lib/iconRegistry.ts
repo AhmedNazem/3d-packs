@@ -123,6 +123,12 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "SaaS / Dashboard",
     isCompleted: true,
   },
+  {
+    id: "task-checklist",
+    name: "19. Task Checklist",
+    category: "SaaS / Dashboard",
+    isCompleted: true,
+  },
 
   // Security Pack
   {
