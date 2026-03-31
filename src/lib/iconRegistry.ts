@@ -155,6 +155,12 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "Security",
     isCompleted: true,
   },
+  {
+    id: "firewall",
+    name: "24. Firewall",
+    category: "Security",
+    isCompleted: true,
+  },
 
   // Data / Business Pack
   {
