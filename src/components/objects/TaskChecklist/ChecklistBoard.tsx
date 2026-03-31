@@ -1,17 +1,25 @@
 import { RoundedBox } from "@react-three/drei";
 
+interface ChecklistBoardProps {
+  primaryColor?: string;
+  clipColor?: string;
+}
+
 /**
  * ChecklistBoard
  * The base structure representing a clipboard or a soft glossy backboard
  * Sets the premium foundation for the list items.
  */
-export function ChecklistBoard() {
+export function ChecklistBoard({ 
+  primaryColor = "#c8cdd3", 
+  clipColor = "#cbd5e1" 
+}: ChecklistBoardProps) {
   return (
     <group>
       {/* The main backboard - light grey glossy #c8cdd3ff */}
       <RoundedBox args={[2.4, 3.4, 0.2]} radius={0.15} position={[0, 0, -0.15]}>
         <meshPhysicalMaterial
-          color="#c8cdd3ff"
+          color={primaryColor}
           roughness={0.4}
           clearcoat={0.3}
           clearcoatRoughness={0.4}
@@ -74,7 +82,7 @@ export function ChecklistBoard() {
         position={[0, 1.6, -0.1]}
       >
         <meshPhysicalMaterial
-          color="#cbd5e1" // Slate 300 base for metal feel
+          color={clipColor} // Slate 300 base for metal feel
           roughness={0.3}
           metalness={0.7}
           clearcoat={0.5}

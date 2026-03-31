@@ -16,6 +16,9 @@ import { ChecklistItem } from "../objects/TaskChecklist/ChecklistItem";
  */
 export function Icon19_TaskChecklist({
   primaryColor = "#f8fafc", // White base platform
+  accentColor = "#ef4444",
+  color3 = "#cbd5e1",
+  color4 = "#0f172a",
   scale = 1.0,
   animationIntensity = 1,
 }: IconProps) {
@@ -40,13 +43,13 @@ export function Icon19_TaskChecklist({
       >
         <group ref={groupRef} position={[0, 1.2, 0]}>
           {/* Base Clipboard/Board Container */}
-          <ChecklistBoard />
+          <ChecklistBoard primaryColor={primaryColor} clipColor={color3} />
 
           {/* List Items staggered with animated checkmarks - moved closer to board to remove gap */}
-          <ChecklistItem position={[0, 0.8, -0.01]} checked={true} delay={0.2} />
-          <ChecklistItem position={[0, 0.1, -0.01]} checked={true} delay={0.6} />
-          <ChecklistItem position={[0, -0.6, -0.01]} checked={true} delay={1.0} />
-          <ChecklistItem position={[0, -1.3, -0.01]} checked={false} delay={1.4} />
+          <ChecklistItem position={[0, 0.8, -0.01]} checked={true} delay={0.2} accentColor={accentColor} textColor={color4} />
+          <ChecklistItem position={[0, 0.1, -0.01]} checked={true} delay={0.6} accentColor={accentColor} textColor={color4} />
+          <ChecklistItem position={[0, -0.6, -0.01]} checked={true} delay={1.0} accentColor={accentColor} textColor={color4} />
+          <ChecklistItem position={[0, -1.3, -0.01]} checked={false} delay={1.4} accentColor={accentColor} textColor={color4} />
         </group>
       </Float>
 
