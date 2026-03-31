@@ -187,4 +187,10 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "Data / Business",
     isCompleted: true,
   },
+  {
+    id: "database",
+    name: "29. Database",
+    category: "Data / Business",
+    isCompleted: true,
+  },
 ];

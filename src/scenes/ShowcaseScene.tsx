@@ -41,6 +41,7 @@ import {
   Icon26_BarChart,
   Icon27_PieChart,
   Icon28_GrowthArrow,
+  Icon29_Database,
 } from "../components/icons";
 
 interface ShowcaseProps {
@@ -120,6 +121,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon27_PieChart {...iconProps} />;
       case "growth-arrow":
         return <Icon28_GrowthArrow {...iconProps} />;
+      case "database":
+        return <Icon29_Database {...iconProps} />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons
