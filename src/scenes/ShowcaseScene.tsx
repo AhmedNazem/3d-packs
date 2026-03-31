@@ -37,6 +37,7 @@ import {
   Icon22_LockSystem,
   Icon23_PasswordKey,
   Icon24_Firewall,
+  Icon25_EncryptedFolder,
 } from "../components/icons";
 
 interface ShowcaseProps {
@@ -106,6 +107,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon23_PasswordKey {...iconProps} />;
       case "firewall":
         return <Icon24_Firewall {...iconProps} />;
+      case "encrypted-folder":
+        return <Icon25_EncryptedFolder {...iconProps} />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons

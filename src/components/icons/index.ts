@@ -22,4 +22,5 @@ export { Icon21_SecureShield } from "./Icon21_SecureShield";
 export { Icon22_LockSystem } from "./Icon22_LockSystem";
 export { Icon23_PasswordKey } from "./Icon23_PasswordKey";
 export { Icon24_Firewall } from "./Icon24_Firewall";
+export { Icon25_EncryptedFolder } from "./Icon25_EncryptedFolder";
 // As we build the remaining 10 icons, they will all be seamlessly exported here

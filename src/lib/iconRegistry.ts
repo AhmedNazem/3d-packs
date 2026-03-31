@@ -161,6 +161,12 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "Security",
     isCompleted: true,
   },
+  {
+    id: "encrypted-folder",
+    name: "25. Encrypted Folder",
+    category: "Security",
+    isCompleted: true,
+  },
 
   // Data / Business Pack
   {
