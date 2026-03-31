@@ -1,4 +1,3 @@
-import * as THREE from "three";
 import { RoundedBox } from "@react-three/drei";
 
 interface ChartBaseProps {
@@ -21,11 +20,7 @@ export function ChartBase({ primaryColor, accentColor }: ChartBaseProps) {
         position={[0, -0.045, 0]}
         receiveShadow
       >
-        <meshStandardMaterial
-          color="#0b1120"
-          roughness={0.3}
-          metalness={0.7}
-        />
+        <meshStandardMaterial color="#0b1120" roughness={0.3} metalness={0.7} />
       </RoundedBox>
 
       {/* Glowing rim edge on the front face */}
@@ -37,13 +32,21 @@ export function ChartBase({ primaryColor, accentColor }: ChartBaseProps) {
       {/* Y-axis vertical bar */}
       <mesh position={[-1.52, 0.8, 0]}>
         <boxGeometry args={[0.03, 1.6, 0.03]} />
-        <meshStandardMaterial color={primaryColor} roughness={0.4} metalness={0.3} />
+        <meshStandardMaterial
+          color={primaryColor}
+          roughness={0.4}
+          metalness={0.3}
+        />
       </mesh>
 
       {/* X-axis horizontal bar */}
       <mesh position={[0, 0, 0]}>
         <boxGeometry args={[3.1, 0.03, 0.03]} />
-        <meshStandardMaterial color={primaryColor} roughness={0.4} metalness={0.3} />
+        <meshStandardMaterial
+          color={primaryColor}
+          roughness={0.4}
+          metalness={0.3}
+        />
       </mesh>
 
       {/* Horizontal grid lines (3 levels) */}
