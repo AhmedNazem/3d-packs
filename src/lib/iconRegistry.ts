@@ -181,4 +181,10 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "Data / Business",
     isCompleted: true,
   },
+  {
+    id: "growth-arrow",
+    name: "28. Growth Arrow",
+    category: "Data / Business",
+    isCompleted: true,
+  },
 ];
