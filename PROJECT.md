@@ -143,7 +143,7 @@ Each icon must follow the same visual system to ensure consistency and high qual
 27. Pie chart
 28. Growth arrow
 29. Database
-30. API integration
+30. Server Node
 
 ---
 

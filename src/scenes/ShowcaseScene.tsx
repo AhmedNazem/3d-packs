@@ -42,6 +42,7 @@ import {
   Icon27_PieChart,
   Icon28_GrowthArrow,
   Icon29_Database,
+  Icon30_ServerNode,
 } from "../components/icons";
 
 interface ShowcaseProps {
@@ -123,6 +124,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon28_GrowthArrow {...iconProps} />;
       case "database":
         return <Icon29_Database {...iconProps} />;
+      case "server-node":
+        return <Icon30_ServerNode {...iconProps} />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons

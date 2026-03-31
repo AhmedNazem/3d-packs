@@ -124,7 +124,9 @@ export function ThemePanel({ selectedIconId }: ThemePanelProps) {
   const update = <K extends keyof ThemeConfig>(key: K, value: ThemeConfig[K]) =>
     updateTheme({ [key]: value } as Partial<ThemeConfig>);
 
-  const showExtraColors = selectedIconId === "pie-chart";
+  const showExtraColors = selectedIconId === "pie-chart" || selectedIconId === "server-node";
+  const color3Label = selectedIconId === "server-node" ? "Casing" : "Slice C";
+  const color4Label = selectedIconId === "server-node" ? "Blades" : "Slice D";
 
   const isDefault =
     theme.primaryColor === DEFAULT_THEME.primaryColor &&
@@ -296,12 +298,12 @@ export function ThemePanel({ selectedIconId }: ThemePanelProps) {
             {showExtraColors && (
               <>
                 <ColorRow
-                  label="Slice C"
+                  label={color3Label}
                   value={theme.color3}
                   onChange={(v) => update("color3", v)}
                 />
                 <ColorRow
-                  label="Slice D"
+                  label={color4Label}
                   value={theme.color4}
                   onChange={(v) => update("color4", v)}
                 />

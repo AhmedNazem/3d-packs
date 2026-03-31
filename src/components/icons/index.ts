@@ -27,4 +27,5 @@ export { Icon26_BarChart } from "./Icon26_BarChart";
 export { Icon27_PieChart } from "./Icon27_PieChart";
 export { Icon28_GrowthArrow } from "./Icon28_GrowthArrow";
 export { Icon29_Database } from "./Icon29_Database";
+export { Icon30_ServerNode } from "./Icon30_ServerNode";
 // As we build the remaining icons, they will all be seamlessly exported here
