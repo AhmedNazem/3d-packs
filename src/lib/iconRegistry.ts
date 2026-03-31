@@ -173,7 +173,7 @@ export const ICON_REGISTRY: IconDef[] = [
     id: "bar-chart",
     name: "26. Bar Chart",
     category: "Data / Business",
-    isCompleted: false,
+    isCompleted: true,
   },
   {
     id: "pie-chart",
