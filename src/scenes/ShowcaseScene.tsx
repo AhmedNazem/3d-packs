@@ -39,6 +39,7 @@ import {
   Icon24_Firewall,
   Icon25_EncryptedFolder,
   Icon26_BarChart,
+  Icon27_PieChart,
 } from "../components/icons";
 
 interface ShowcaseProps {
@@ -54,6 +55,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
   const iconProps = {
     primaryColor: theme.primaryColor,
     accentColor: theme.accentColor,
+    color3: theme.color3,
+    color4: theme.color4,
     animationIntensity: theme.animationIntensity,
   };
 
@@ -112,6 +115,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon25_EncryptedFolder {...iconProps} />;
       case "bar-chart":
         return <Icon26_BarChart {...iconProps} />;
+      case "pie-chart":
+        return <Icon27_PieChart {...iconProps} />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons

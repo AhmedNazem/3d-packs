@@ -4,6 +4,9 @@ export interface ThemeConfig {
   // Colors
   primaryColor: string;
   accentColor: string;
+  // Extra per-icon color slots (used by multi-segment icons like Pie Chart)
+  color3: string;
+  color4: string;
 
   // Animation
   animationIntensity: number; // 0 – 2
@@ -21,6 +24,8 @@ export interface ThemeConfig {
 export const DEFAULT_THEME: ThemeConfig = {
   primaryColor: "#0ea5e9",
   accentColor: "#d946ef",
+  color3: "#7c3aed",
+  color4: "#a78bfa",
   animationIntensity: 1,
   ambientIntensity: 0.4,
   mainLightIntensity: 1.5,

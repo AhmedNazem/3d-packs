@@ -24,4 +24,5 @@ export { Icon23_PasswordKey } from "./Icon23_PasswordKey";
 export { Icon24_Firewall } from "./Icon24_Firewall";
 export { Icon25_EncryptedFolder } from "./Icon25_EncryptedFolder";
 export { Icon26_BarChart } from "./Icon26_BarChart";
-// As we build the remaining 9 icons, they will all be seamlessly exported here
+export { Icon27_PieChart } from "./Icon27_PieChart";
+// As we build the remaining icons, they will all be seamlessly exported here

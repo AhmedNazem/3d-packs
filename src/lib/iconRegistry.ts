@@ -179,6 +179,6 @@ export const ICON_REGISTRY: IconDef[] = [
     id: "pie-chart",
     name: "27. Pie Chart",
     category: "Data / Business",
-    isCompleted: false,
+    isCompleted: true,
   },
 ];

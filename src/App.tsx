@@ -24,7 +24,7 @@ function AppInner() {
       <InventorySidebar selectedId={selectedIconId} onSelect={setSelectedIconId} />
 
       {/* Theme & appearance panel */}
-      <ThemePanel />
+      <ThemePanel selectedIconId={selectedIconId} />
 
     </div>
   )

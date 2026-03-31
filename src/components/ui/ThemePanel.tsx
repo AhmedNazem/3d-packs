@@ -113,16 +113,24 @@ function Divider() {
 
 // ─── Main panel ──────────────────────────────────────────────────────────────
 
-export function ThemePanel() {
+interface ThemePanelProps {
+  selectedIconId?: string;
+}
+
+export function ThemePanel({ selectedIconId }: ThemePanelProps) {
   const [open, setOpen] = useState(false);
   const { theme, setTheme, updateTheme, resetTheme } = useTheme();
 
   const update = <K extends keyof ThemeConfig>(key: K, value: ThemeConfig[K]) =>
     updateTheme({ [key]: value } as Partial<ThemeConfig>);
 
+  const showExtraColors = selectedIconId === "pie-chart";
+
   const isDefault =
     theme.primaryColor === DEFAULT_THEME.primaryColor &&
     theme.accentColor === DEFAULT_THEME.accentColor &&
+    theme.color3 === DEFAULT_THEME.color3 &&
+    theme.color4 === DEFAULT_THEME.color4 &&
     theme.animationIntensity === DEFAULT_THEME.animationIntensity &&
     theme.ambientIntensity === DEFAULT_THEME.ambientIntensity &&
     theme.mainLightIntensity === DEFAULT_THEME.mainLightIntensity &&
@@ -285,6 +293,20 @@ export function ThemePanel() {
               value={theme.accentColor}
               onChange={(v) => update("accentColor", v)}
             />
+            {showExtraColors && (
+              <>
+                <ColorRow
+                  label="Slice C"
+                  value={theme.color3}
+                  onChange={(v) => update("color3", v)}
+                />
+                <ColorRow
+                  label="Slice D"
+                  value={theme.color4}
+                  onChange={(v) => update("color4", v)}
+                />
+              </>
+            )}
           </div>
 
           <Divider />
