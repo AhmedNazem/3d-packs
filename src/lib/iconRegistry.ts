@@ -147,7 +147,7 @@ export const ICON_REGISTRY: IconDef[] = [
     id: "lock-system",
     name: "22. Lock System",
     category: "Security",
-    isCompleted: false,
+    isCompleted: true,
   },
 
   // Data / Business Pack
