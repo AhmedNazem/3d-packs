@@ -6,12 +6,24 @@ import { BellClapper } from "./BellClapper";
 import { SoundWaves } from "./SoundWaves";
 import { useQualityTier } from "../../../hooks/useQualityTier";
 
+interface NotificationBellProps {
+  primaryColor?: string;
+  accentColor?: string;
+  color3?: string;
+  color4?: string;
+}
+
 /**
  * NotificationBell: Master component for the 3D Animated Bell.
  * Handles primary "ringing" animation and quality tier adaptive rendering.
  * Strictly under 150 lines.
  */
-export function NotificationBell() {
+export function NotificationBell({
+  primaryColor = "#FACC15",
+  accentColor = "#EF4444",
+  color3 = "#EAB308",
+  color4 = "#CBD5E1",
+}: NotificationBellProps) {
   const groupRef = useRef<THREE.Group>(null);
   const clapperRef = useRef<THREE.Group>(null);
   const quality = useQualityTier();
@@ -39,14 +51,14 @@ export function NotificationBell() {
   return (
     <group>
       {/* Sound Waves (Disabled on Low Quality) */}
-      {quality !== "low" && <SoundWaves />}
+      {quality !== "low" && <SoundWaves color={color4} />}
 
       <group ref={groupRef}>
         <Suspense fallback={null}>
-          <BellBody />
+          <BellBody primaryColor={primaryColor} rimColor={color3} />
           
           <group ref={clapperRef} position={[0, 0.8, 0]}>
-            <BellClapper />
+            <BellClapper color={accentColor} />
           </group>
         </Suspense>
       </group>
@@ -57,7 +69,7 @@ export function NotificationBell() {
           position={[0, 0.4, 0]} 
           intensity={5} 
           distance={2} 
-          color="#FACC15" 
+          color={primaryColor} 
         />
       )}
     </group>

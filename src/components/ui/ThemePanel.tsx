@@ -124,9 +124,17 @@ export function ThemePanel({ selectedIconId }: ThemePanelProps) {
   const update = <K extends keyof ThemeConfig>(key: K, value: ThemeConfig[K]) =>
     updateTheme({ [key]: value } as Partial<ThemeConfig>);
 
-  const showExtraColors = selectedIconId === "pie-chart" || selectedIconId === "server-node";
-  const color3Label = selectedIconId === "server-node" ? "Casing" : "Slice C";
-  const color4Label = selectedIconId === "server-node" ? "Blades" : "Slice D";
+  const showExtraColors = ["pie-chart", "server-node", "notification-bell", "sliders-control"].includes(selectedIconId || "");
+  const color3Label = 
+    selectedIconId === "server-node" ? "Casing" : 
+    selectedIconId === "notification-bell" ? "Bell Rim" :
+    selectedIconId === "sliders-control" ? "Right Slider" :
+    "Slice C";
+  const color4Label = 
+    selectedIconId === "server-node" ? "Blades" : 
+    selectedIconId === "notification-bell" ? "Waves" :
+    selectedIconId === "sliders-control" ? "Base" :
+    "Slice D";
 
   const isDefault =
     theme.primaryColor === DEFAULT_THEME.primaryColor &&

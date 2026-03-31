@@ -7,7 +7,7 @@ import * as THREE from "three";
  * Each arc is a segment of a Torus.
  * Strictly under 150 lines.
  */
-export function SoundWave({ delay = 0, scaleBase = 0.5 }) {
+export function SoundWave({ delay = 0, scaleBase = 0.5, color = "#CBD5E1" }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const materialRef = useRef<THREE.MeshPhysicalMaterial>(null);
 
@@ -29,7 +29,7 @@ export function SoundWave({ delay = 0, scaleBase = 0.5 }) {
       <torusGeometry args={[1.2, 0.03, 12, 64]} />
       <meshPhysicalMaterial 
         ref={materialRef}
-        color="#CBD5E1" 
+        color={color} 
         transparent 
         roughness={0.1}
       />
@@ -37,12 +37,12 @@ export function SoundWave({ delay = 0, scaleBase = 0.5 }) {
   );
 }
 
-export function SoundWaves() {
+export function SoundWaves({ color = "#CBD5E1" }: { color?: string }) {
   return (
     <group>
-      <SoundWave delay={0} scaleBase={0.4} />
-      <SoundWave delay={0.8} scaleBase={0.4} />
-      <SoundWave delay={1.6} scaleBase={0.4} />
+      <SoundWave delay={0} scaleBase={0.4} color={color} />
+      <SoundWave delay={0.8} scaleBase={0.4} color={color} />
+      <SoundWave delay={1.6} scaleBase={0.4} color={color} />
     </group>
   );
 }

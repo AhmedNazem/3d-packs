@@ -14,6 +14,9 @@ import { SlidersControl } from "../objects/SlidersControl";
  */
 export function Icon14_SlidersControl({
   primaryColor = "#60a5fa",
+  accentColor = "#10b981",
+  color3 = "#f43f5e",
+  color4 = "#f8fafc",
   scale = 1.0,
   animationIntensity = 1,
 }: IconProps) {
@@ -30,7 +33,12 @@ export function Icon14_SlidersControl({
       >
         <group ref={groupRef} position={[0, 1.2, 0]}>
           {/* Main Sliders Control with its internal animations */}
-          <SlidersControl />
+          <SlidersControl 
+            primaryColor={primaryColor}
+            accentColor={accentColor}
+            color3={color3}
+            color4={color4}
+          />
         </group>
       </Float>
 

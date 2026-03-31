@@ -13,6 +13,9 @@ import { NotificationBell } from "../objects/NotificationBell";
  */
 export function Icon13_NotificationBell({
   primaryColor = "#FACC15",
+  accentColor = "#EF4444",
+  color3 = "#EAB308",
+  color4 = "#CBD5E1",
   scale = 1.0,
   animationIntensity = 1,
 }: IconProps) {
@@ -28,7 +31,12 @@ export function Icon13_NotificationBell({
       >
         <group ref={groupRef} position={[0, 1.2, 0]}>
           {/* Main Bell Object with its internal animations */}
-          <NotificationBell />
+          <NotificationBell 
+            primaryColor={primaryColor}
+            accentColor={accentColor}
+            color3={color3}
+            color4={color4}
+          />
         </group>
       </Float>
 
