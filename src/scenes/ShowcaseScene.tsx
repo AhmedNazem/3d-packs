@@ -32,6 +32,7 @@ import {
   Icon18_TeamCollaboration,
   Icon19_TaskChecklist,
   Icon20_FileUpload,
+  Icon21_SecureShield,
 } from "../components/icons";
 
 interface ShowcaseProps {
@@ -86,6 +87,8 @@ export function ShowcaseScene({ selectedIconId }: ShowcaseProps) {
         return <Icon19_TaskChecklist />;
       case "file-upload":
         return <Icon20_FileUpload />;
+      case "secure-shield":
+        return <Icon21_SecureShield />;
       default:
         return (
           // Low Poly Placeholder for Unfinished Icons

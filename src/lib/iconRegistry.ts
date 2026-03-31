@@ -141,7 +141,7 @@ export const ICON_REGISTRY: IconDef[] = [
     id: "secure-shield",
     name: "21. Secure Shield",
     category: "Security",
-    isCompleted: false,
+    isCompleted: true,
   },
   {
     id: "lock-system",
