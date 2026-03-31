@@ -149,6 +149,12 @@ export const ICON_REGISTRY: IconDef[] = [
     category: "Security",
     isCompleted: true,
   },
+  {
+    id: "password-key",
+    name: "23. Password Key",
+    category: "Security",
+    isCompleted: true,
+  },
 
   // Data / Business Pack
   {

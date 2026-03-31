@@ -20,4 +20,5 @@ export { Icon19_TaskChecklist } from "./Icon19_TaskChecklist";
 export { Icon20_FileUpload } from "./Icon20_FileUpload";
 export { Icon21_SecureShield } from "./Icon21_SecureShield";
 export { Icon22_LockSystem } from "./Icon22_LockSystem";
+export { Icon23_PasswordKey } from "./Icon23_PasswordKey";
 // As we build the remaining 10 icons, they will all be seamlessly exported here
