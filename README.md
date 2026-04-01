@@ -1,20 +1,19 @@
-# 🚀 AI SaaS Animated 3D Icons Pack
+# 🚀 AI SaaS Animated 3D Icons Pack (React Edition)
 
 Welcome to the **AI SaaS 3D Icons Pack** – a premium collection of 30 modern, animated 3D icons designed specifically for AI tools, SaaS platforms, and modern dashboards. 
 
-This pack isn't just a collection of static images; it's a complete **Interactive 3D Vault** built with React Three Fiber (R3F) and Three.js. You can drop these scalable, animatable, and highly customizable 3D models directly into your web applications, or use the pre-rendered transparent PNGs and Blender source files for traditional design workflows.
+This pack isn't just a collection of static images; it's a complete **Interactive 3D Vault** built entirely from the ground up using React Three Fiber (R3F) and mathematical procedural geometry. You can drop these scalable, animatable, and highly customizable React components directly into your web applications with practically zero impact on load times.
 
 ---
 
 ## ✨ Key Features
 
 - **30 High-Quality 3D Icons**: Covers 4 essential categories (AI/Core, SaaS/Dashboard, Security, and Data/Business).
-- **React Three Fiber Ready**: Fully modular `.tsx` components optimized for immediate drop-in to React/Vite/Next.js projects.
+- **100% Procedural Code**: Zero heavy `.glb` files, zero `.png` images, and zero external dependencies! Every icon is built mathematically using React Three Fiber.
+- **Ultra Lightweight**: The entire pack is incredibly small (~220 KB), ensuring blazing fast load times for your users.
 - **Dynamic Theming**: Easily customize colors, scaling, and animation intensity via simple React props (e.g., `primaryColor`, `accentColor`, `wobbleIntensity`).
-- **Smooth Animations**: Built-in, high-performance floating, rotating, and pulsing animations.
-- **Interactive Web Vault Showcase**: A beautiful glassmorphism-style dashboard to preview and interact with all 30 icons in real-time.
-- **Source Files Included**: Get full access to the original `.blend` files and transparent PNG renders for traditional UI/UX design.
-- **Optimized for Web**: Built with performance in mind using Draco-compressed models, dynamic scaling, and efficient memory management.
+- **Smooth Animations**: Built-in, high-performance floating, rotating, and pulsing animations powered by `useFrame`.
+- **Interactive Web Vault Showcase**: A beautiful glassmorphism-style dashboard to preview and interact with all 30 icons locally.
 
 ---
 
@@ -31,16 +30,13 @@ This pack isn't just a collection of static images; it's a complete **Interactiv
 For developers integrating the icons into their codebase, here's where to find everything:
 
 - `/src/components/icons/` - **The Core Assets:** Contains the 30 standardized R3F React components. This is where you grab the `.tsx` files for your project.
-- `/src/components/objects/` - **Modular Geometry:** Sub-components and procedural geometry used to construct the icons.
+- `/src/components/objects/` - **Modular Geometry:** Sub-components and procedural geometry functions used to mathematically construct the icons.
 - `/src/components/ui/` - **Showcase UI:** The glassmorphism overlay and theme control panel used in the demo vault.
-- `/public/models/` - **3D Models:** The raw, optimized `.glb` (GLTF) files used by the application.
 - `/docs/` - **Documentation:** Detailed guides for integration, customization, and performance tuning. 
-
-*Note: Pre-rendered transparent PNGs and `.blend` files are included in the downloadable bundle separate from the source code.*
 
 ---
 
-## 🚀 Getting Started (Developers)
+## 🚀 Getting Started (Run the Vault locally)
 
 If you want to run the Interactive Web Vault locally or start building with the library:
 
@@ -99,18 +95,10 @@ Every icon in the pack shares a consistent API for effortless customization:
 
 ---
 
-## 🎨 For UI/UX Designers
-
-Not a developer? No problem.
-1. Open the `/renders/` folder (if provided in your zip) to access high-res, transparent PNGs of every icon in multiple color variants, perfect for Figma, Sketch, or Webflow.
-2. Need a different angle or lighting setup? Open the included `.blend` source files in Blender 4.x. The lighting, camera, and soft glossy materials are already precisely dialed in. Simply tweak what you need and hit render!
-
----
-
 ## 📄 License & Usage
 
 Please refer to the enclosed License documentation for details on commercial use, redistribution, and attribution. Ensure you are abiding by the license tier you purchased.
 
 --- 
 
-*Enjoy building beautiful, modern digital experiences with the AI SaaS 3D Icons Pack!*
+*Enjoy building fast, modern digital experiences with the AI SaaS 3D Icons Pack!*
