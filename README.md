@@ -6,6 +6,19 @@ This pack isn't just a collection of static images; it's a complete **Interactiv
 
 ---
 
+## 📖 Documentation
+
+For full details on architecture, design guidelines, and API reference, please see our **[Documentation Suite](./documentation/index.md)**.
+
+- [**Technical Architecture**](./documentation/architecture.md)
+- [**Design System**](./documentation/design-system.md)
+- [**API Reference**](./documentation/api-reference.md)
+- [**Asset Inventory**](./documentation/inventory.md)
+- [**Getting Started**](./documentation/getting-started.md)
+
+
+---
+
 ## ✨ Key Features
 
 - **30 High-Quality 3D Icons**: Covers 4 essential categories (AI/Core, SaaS/Dashboard, Security, and Data/Business).
@@ -32,7 +45,7 @@ For developers integrating the icons into their codebase, here's where to find e
 - `/src/components/icons/` - **The Core Assets:** Contains the 30 standardized R3F React components. This is where you grab the `.tsx` files for your project.
 - `/src/components/objects/` - **Modular Geometry:** Sub-components and procedural geometry functions used to mathematically construct the icons.
 - `/src/components/ui/` - **Showcase UI:** The glassmorphism overlay and theme control panel used in the demo vault.
-- `/docs/` - **Documentation:** Detailed guides for integration, customization, and performance tuning. 
+- `/documentation/` - **The Knowledge Base:** Detailed guides for integration, customization, architecture, and performance tuning. 
 
 ---
 
