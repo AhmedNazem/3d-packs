@@ -12,11 +12,8 @@ interface UserAvatarProps {
 export function UserAvatar({ primaryColor }: UserAvatarProps) {
   const avatarMaterial = useMemo(() => new THREE.MeshPhysicalMaterial({
     color: primaryColor,
-    roughness: 0.1,
+    roughness: 0.45,
     metalness: 0.05,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.1,
-    reflectivity: 0.8,
   }), [primaryColor]);
 
   const extrudeSettings = {

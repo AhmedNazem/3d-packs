@@ -34,7 +34,7 @@ export function CalendarBody({
         receiveShadow
       >
         <meshPhysicalMaterial
-          color="#f1f5f9"
+          color="#cbd5e1"
           roughness={0.3}
           metalness={0.1}
           clearcoat={0.2}
@@ -49,7 +49,7 @@ export function CalendarBody({
         castShadow
         receiveShadow
       >
-        <meshStandardMaterial color="#e2e8f0" roughness={0.5} />
+        <meshStandardMaterial color="#94a3b8" roughness={0.5} />
       </RoundedBox>
 
       {/* Top Header / Binding Wrap */}
@@ -75,30 +75,26 @@ export function CalendarBody({
       {/* Header Text */}
       <Text
         position={[0, 0.88, 0.14]}
-        fontSize={0.26}
+        fontSize={0.19}
         color="#ffffff"
         anchorX="center"
         anchorY="middle"
-        letterSpacing={0.1}
+        letterSpacing={0.05}
       >
-        {`${new Date().toLocaleString("default", { month: "long" }).toUpperCase()} ${new Date().getFullYear()}`}
+        {`${new Date().toLocaleString("en-US", { month: "long" }).toUpperCase()} ${new Date().getFullYear()}`}
       </Text>
 
       {/* 2 Heavy Binder Rings */}
       {[-0.5, 0.5].map((x, i) => (
-        <group key={i} position={[x, 1.35, 0.0]}>
-          <mesh castShadow receiveShadow rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.22, 0.08, 16, 32]} />
+        <group key={i} position={[x, 1.25, 0.0]}>
+          {/* Stands upright and passes through the top of the header */}
+          <mesh castShadow receiveShadow rotation={[0, Math.PI / 2, 0]}>
+            <torusGeometry args={[0.19, 0.045, 16, 32]} />
             <meshStandardMaterial
-              color="#e2e8f0"
-              roughness={0.1}
-              metalness={0.9}
-              envMapIntensity={2.5}
+              color="#94a3b8"
+              roughness={0.35}
+              metalness={0.6}
             />
-          </mesh>
-          <mesh position={[0, -0.25, 0.12]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.1, 0.1, 0.1, 16]} />
-            <meshBasicMaterial color="#0f172a" />
           </mesh>
         </group>
       ))}

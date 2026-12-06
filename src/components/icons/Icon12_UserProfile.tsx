@@ -5,16 +5,15 @@ import { Float, ContactShadows } from "@react-three/drei";
 import type { IconProps } from "../../types/icon";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { BasePlatform } from "../objects/BasePlatform";
-import { UserAvatar } from "../objects/UserProfile/UserAvatar";
-import { IconBackdrop } from "../objects/UserProfile/IconBackdrop";
+import { ProfileCard } from "../objects/UserProfile/ProfileCard";
 
 /**
- * Icon 12: User Profile (SaaS Premium Redesign)
- * A high-fidelity 3D profile featuring extruded geometry and a contrast shield.
- * Adheres to Yara's "Senior 3D Designer" quality standards.
+ * Icon 12: User Profile
+ * A floating profile card with an extruded avatar.
  */
 export function Icon12_UserProfile({
-  primaryColor = "#cbd5e1", // Light grey as requested
+  primaryColor = "#0ea5e9",
+  accentColor = "#22c55e",
   scale = 1.0,
   animationIntensity = 1,
 }: IconProps) {
@@ -38,17 +37,13 @@ export function Icon12_UserProfile({
         floatIntensity={0.4}
       >
         <group ref={groupRef} position={[0, 1.1, 0]}>
-          {/* Circular Backdrop */}
-          <IconBackdrop color="#475569" />
-
-          {/* Main User Avatar - Extruded Shape */}
-          <UserAvatar primaryColor={primaryColor} />
+          <ProfileCard primaryColor={primaryColor} accentColor={accentColor} />
         </group>
       </Float>
 
       <BasePlatform
         primaryColor={primaryColor}
-        accentColor="#334155"
+        accentColor={accentColor}
         animationIntensity={animationIntensity}
       />
 

@@ -1,6 +1,6 @@
 import { create } from '@react-three/test-renderer'
 import { Mesh } from 'three'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import * as icons from '../src'
 import { ICON_REGISTRY } from '../src/lib/iconRegistry'
 
@@ -45,5 +45,27 @@ describe('prefers-reduced-motion', () => {
     } finally {
       window.matchMedia = original
     }
+  })
+})
+
+describe('CalendarIcon', () => {
+  it('adds a sixth week when the month needs one', async () => {
+    const countMeshes = async (today: string) => {
+      vi.useFakeTimers({ toFake: ['Date'], now: new Date(today) })
+      try {
+        const renderer = await create(<icons.CalendarIcon />)
+        let meshes = 0
+        renderer.scene.instance.traverse((object) => {
+          if (object instanceof Mesh) meshes += 1
+        })
+        await renderer.unmount()
+        return meshes
+      } finally {
+        vi.useRealTimers()
+      }
+    }
+    // August 2026 starts on a Saturday and has 31 days, so it spans 6 weeks.
+    const extra = (await countMeshes('2026-08-31T12:00:00')) - (await countMeshes('2026-12-06T12:00:00'))
+    expect(extra).toBe(7)
   })
 })

@@ -1,111 +1,93 @@
-import { useRef, useMemo } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { RoundedBox, Float } from "@react-three/drei";
+import { Float, RoundedBox } from "@react-three/drei";
 
 import type { IconProps } from "../../types/icon";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
-import { createMachineLearningMaterial } from "../../shaders/MachineLearningShader";
+import { createLearningFlow } from "../../lib/learningFlow";
 import { BasePlatform } from "../objects/BasePlatform";
-import { generateMachineLearningBrain } from "../../lib/machineLearningLogic";
 
 /**
- * Icon 06: Machine Learning Flow (The AI Brain)
- * A premium split-brain icon representing the fusion of hardware and organic intelligence.
- * Left: Logic Circuits | Right: Neural Connections
+ * Icon 06: Machine Learning Flow
+ * Data blocks on the left feed a model core, which sends results out to the right.
  */
 export function Icon06_MachineLearning({
-  primaryColor = "#0ea5e9", // Cyan
-  accentColor = "#d946ef", // Magenta/Purple
+  primaryColor = "#0ea5e9",
+  accentColor = "#d946ef",
   scale = 1,
   animationIntensity = 1,
 }: IconProps) {
-  const groupRef = useRef<THREE.Group>(null);
-  const circuitRef = useRef<THREE.LineSegments>(null);
-  const neuralRef = useRef<THREE.LineSegments>(null);
-  const binaryRef = useRef<THREE.Mesh>(null);
-  const coreRef = useRef<THREE.Mesh>(null);
-  const { viewport } = useThree();
+  const coreRef = useRef<THREE.Group>(null);
+  const pulsesRef = useRef<THREE.Group>(null);
   const reducedMotion = useReducedMotion();
+  const branches = useMemo(() => createLearningFlow(), []);
 
-  // 1. Initialize Shaders & Geometry
-  const circuitMat = useMemo(() => createMachineLearningMaterial(primaryColor, accentColor, "circuit"), [primaryColor, accentColor]);
-  const neuralMat = useMemo(() => createMachineLearningMaterial(primaryColor, accentColor, "neural"), [primaryColor, accentColor]);
-  const binaryMat = useMemo(() => createMachineLearningMaterial(primaryColor, accentColor, "binary"), [primaryColor, accentColor]);
-  const { circuitGeo, neuralGeo, nodePositions, icPositions } = useMemo(() => generateMachineLearningBrain(), []);
-
-  // 2. Animation Loop
-  useFrame((state) => {
-    const t = state.clock.elapsedTime * animationIntensity;
-
-    if (circuitRef.current) (circuitRef.current.material as THREE.ShaderMaterial).uniforms.uTime.value = t;
-    if (neuralRef.current) (neuralRef.current.material as THREE.ShaderMaterial).uniforms.uTime.value = t;
-    if (binaryRef.current) (binaryRef.current.material as THREE.ShaderMaterial).uniforms.uTime.value = t;
-
-    // Core pulse & glow
-    if (coreRef.current) {
-      const s = 1 + Math.sin(t * 3) * 0.05;
-      coreRef.current.scale.set(s, s, s);
-      const mat = (coreRef.current.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial;
-      if (mat) mat.emissiveIntensity = 2 + Math.sin(t * 5) * 1.5;
-    }
-
-    // Dynamic floating
-    if (groupRef.current && !reducedMotion) {
-      groupRef.current.rotation.y = Math.sin(t * 0.4) * 0.12;
-      groupRef.current.position.y = Math.sin(t * 0.8) * 0.08;
-    }
+  useFrame(({ clock }) => {
+    if (reducedMotion) return;
+    const t = clock.elapsedTime * animationIntensity;
+    coreRef.current?.scale.setScalar(1 + Math.sin(t * 2) * 0.03);
+    pulsesRef.current?.children.forEach((pulse, i) => {
+      branches[i].curve.getPoint((t * 0.45 + i * 0.27) % 1, pulse.position);
+    });
   });
 
   return (
     <group scale={scale} position={[0, -0.2 * scale, 0]}>
-      <Float speed={reducedMotion ? 0 : 1.5} rotationIntensity={0.2} floatIntensity={0.3}>
-        <group ref={groupRef}>
-          {/* Central Processor Core */}
-          <group ref={coreRef} position={[0, 0, 0]}>
-            <RoundedBox args={[0.55, 0.55, 0.25]} radius={0.1}>
-              <meshStandardMaterial color={primaryColor} emissive={primaryColor} emissiveIntensity={2} roughness={0.1} metalness={0.9} />
+      <Float speed={reducedMotion ? 0 : 1.5} rotationIntensity={0.15} floatIntensity={0.3}>
+        <group position={[0, 0.3, 0]}>
+          <group ref={coreRef}>
+            <RoundedBox args={[0.8, 0.8, 0.5]} radius={0.16} smoothness={6} castShadow>
+              <meshStandardMaterial color={primaryColor} roughness={0.25} metalness={0.1} />
             </RoundedBox>
-            <RoundedBox args={[0.6, 0.6, 0.3]} radius={0.12}>
-              <meshPhysicalMaterial transparent opacity={0.3} transmission={0.9} thickness={0.5} roughness={0} />
+            <RoundedBox args={[0.52, 0.52, 0.1]} radius={0.05} smoothness={4} position={[0, 0, 0.23]}>
+              <meshStandardMaterial color="#0f172a" roughness={0.5} />
             </RoundedBox>
+            <mesh position={[0, 0, 0.3]}>
+              <sphereGeometry args={[0.13, 32, 32]} />
+              <meshStandardMaterial color={accentColor} emissive={accentColor} emissiveIntensity={0.7} />
+            </mesh>
           </group>
 
-          {/* Left Side: Logic Circuits */}
-          <lineSegments ref={circuitRef} geometry={circuitGeo}>
-            <primitive object={circuitMat} attach="material" />
-          </lineSegments>
+          {branches.map(({ curve, end, isInput }, i) => {
+            const color = isInput ? primaryColor : accentColor;
+            return (
+              <group key={i}>
+                <mesh>
+                  <tubeGeometry args={[curve, 32, 0.022, 8, false]} />
+                  <meshStandardMaterial color={color} roughness={0.4} />
+                </mesh>
+                {isInput ? (
+                  <RoundedBox args={[0.24, 0.24, 0.24]} radius={0.05} smoothness={4} position={end} castShadow>
+                    <meshStandardMaterial color={color} roughness={0.25} metalness={0.1} />
+                  </RoundedBox>
+                ) : (
+                  <mesh position={end} castShadow>
+                    <sphereGeometry args={[0.14, 32, 32]} />
+                    <meshStandardMaterial color={color} roughness={0.25} metalness={0.1} />
+                  </mesh>
+                )}
+              </group>
+            );
+          })}
 
-          {/* Right Side: Neural Network */}
-          <lineSegments ref={neuralRef} geometry={neuralGeo}>
-            <primitive object={neuralMat} attach="material" />
-          </lineSegments>
-
-          {/* Connection Nodes */}
-          {nodePositions.map((pos, i) => (
-            <mesh key={`node-${i}`} position={pos}>
-              <icosahedronGeometry args={[0.04, 1]} />
-              <meshStandardMaterial color={pos[0] < 0 ? primaryColor : accentColor} emissive={pos[0] < 0 ? primaryColor : accentColor} emissiveIntensity={3} toneMapped={false} />
-            </mesh>
-          ))}
-
-          {/* IC Chips on Circuit side */}
-          {icPositions.map((pos, i) => (
-            <mesh key={`ic-${i}`} position={pos}>
-              <boxGeometry args={[0.12, 0.08, 0.08]} />
-              <meshStandardMaterial color="#1e293b" emissive={primaryColor} emissiveIntensity={0.5} roughness={0.2} />
-            </mesh>
-          ))}
+          {/* Data moving along each branch */}
+          <group ref={pulsesRef}>
+            {branches.map(({ curve }, i) => (
+              <mesh key={i} position={curve.getPoint(0.5)}>
+                <sphereGeometry args={[0.05, 16, 16]} />
+                <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.6} />
+              </mesh>
+            ))}
+          </group>
         </group>
       </Float>
 
-      {/* Digital Binary Backdrop */}
-      <mesh ref={binaryRef} position={[0, 0.2, -3.5]}>
-        <planeGeometry args={[viewport.width * 2, viewport.height * 2]} />
-        <primitive object={binaryMat} attach="material" />
-      </mesh>
-
-      <BasePlatform primaryColor={primaryColor} accentColor={accentColor} animationIntensity={animationIntensity} />
+      <BasePlatform
+        primaryColor={primaryColor}
+        accentColor={accentColor}
+        animationIntensity={animationIntensity}
+      />
     </group>
   );
 }

@@ -4,25 +4,21 @@ import { RoundedBox, Text } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 
 interface CalendarGridProps {
-  primaryColor: string;
   accentColor: string;
   animationIntensity?: number;
 }
 
 export function CalendarGrid({
-  primaryColor,
   accentColor,
   animationIntensity = 1,
 }: CalendarGridProps) {
   const highlightRef = useRef<THREE.Group>(null);
 
-  // 7 columns (Sun-Sat), 5 rows = 35 days max fits most months.
-  const cols = 7;
-  const rows = 5;
+  const cols = 7; // Sunday to Saturday
   const spacingX = 0.27;
   const spacingY = 0.27;
   const startX = -((cols - 1) * spacingX) / 2;
-  const startY = ((rows - 1) * spacingY) / 2;
+  const startY = 0.54;
 
   // Dynamically calculate the days in the current month and starting day
   const currentDate = new Date();
@@ -33,6 +29,9 @@ export function CalendarGrid({
   const startDayOffset = new Date(year, month, 1).getDay();
   // Getting the 0th day of the NEXT month gives the last day of the CURRENT month
   const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // Some months span 6 weeks, for example a 31-day month that starts on a Saturday.
+  const rows = Math.max(5, Math.ceil((startDayOffset + daysInMonth) / cols));
 
   // Dynamically highlight today's real date!
   const today = new Date().getDate();
@@ -143,7 +142,7 @@ export function CalendarGrid({
           key={`header-${i}`}
           position={[startX + i * spacingX, startY + 0.3, 0.02]}
           fontSize={0.11}
-          color={primaryColor}
+          color="#334155"
           anchorX="center"
           anchorY="middle"
         >
