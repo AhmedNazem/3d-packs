@@ -178,7 +178,7 @@ export function InventorySidebar({ selectedId, onSelect }: SidebarProps) {
           AI SaaS Vault
         </h1>
         <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0, fontWeight: 500 }}>
-          {completedCount}/30 Premium 3D Icons
+          {completedCount}/30 3D Icons
         </p>
       </div>
 

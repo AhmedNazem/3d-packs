@@ -1,6 +1,6 @@
 # 💎 AI SaaS 3D Icons Pack — Documentation
 
-Welcome to the official documentation for the **AI SaaS 3D Icons Pack**. This project is a premium digital product designed for SaaS developers, UI/UX designers, and startup founders who need high-quality, modern, and consistent 3D assets for their applications.
+Welcome to the official documentation for the **AI SaaS 3D Icons Pack**. This is an open-source (MIT) set of animated 3D icons for React Three Fiber, published on npm as `r3f-3d-icons`.
 
 Instead of static images, this pack provides a **code-first ecosystem** built on React Three Fiber, allowing for dynamic re-theming, procedural animations, and interactive web experiences.
 

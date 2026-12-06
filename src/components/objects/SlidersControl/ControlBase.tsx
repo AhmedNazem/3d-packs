@@ -10,6 +10,15 @@ interface ControlBaseProps {
   depth?: number;
 }
 
+function ScrewHead({ position }: { position: [number, number, number] }) {
+  return (
+    <mesh position={position} rotation={[Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[0.04, 0.04, 0.02, 16]} />
+      <meshStandardMaterial color="#94a3b8" metalness={0.9} roughness={0.1} />
+    </mesh>
+  );
+}
+
 /**
  * ControlBase - Professional grade mechanical platform.
  * Features recessed tracks, mounting screws, and pulsing LED status.
@@ -29,13 +38,6 @@ export function ControlBase({
     const mat = ledRef.current.material as THREE.MeshStandardMaterial;
     mat.emissiveIntensity = 1 + pulse * 4;
   });
-
-  const ScrewHead = ({ position }: { position: [number, number, number] }) => (
-    <mesh position={position} rotation={[Math.PI / 2, 0, 0]}>
-      <cylinderGeometry args={[0.04, 0.04, 0.02, 16]} />
-      <meshStandardMaterial color="#94a3b8" metalness={0.9} roughness={0.1} />
-    </mesh>
-  );
 
   return (
     <group position={[0, -1.0, 0]}>

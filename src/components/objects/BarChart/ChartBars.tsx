@@ -38,7 +38,9 @@ export function ChartBars({ primaryColor, accentColor, animationIntensity }: Cha
     const t = clock.elapsedTime * animationIntensity;
 
     // Advance mount-in progress
-    if (progressRef.current < 1) {
+    if (reducedMotion) {
+      progressRef.current = 1; // skip the mount animation: few frames may ever be rendered
+    } else if (progressRef.current < 1) {
       progressRef.current = Math.min(1, progressRef.current + delta * 1.1);
     }
 

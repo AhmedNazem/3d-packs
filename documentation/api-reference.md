@@ -4,7 +4,7 @@ Each icon in this pack is a reusable React component that implements a standardi
 
 ## 🧱 The `IconProps` Interface
 
-All icon components (e.g., `Icon01_AIChatbot`, `Icon12_UserProfile`) accept the following props:
+All icon components (e.g., `AIChatbotIcon`, `UserProfileIcon`) accept the following props:
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -21,13 +21,13 @@ To use an icon in your React (R3F) project, simply import it and drop it into a 
 
 ```tsx
 import { Canvas } from "@react-three/fiber";
-import { Icon01_AIChatbot } from "./components/icons/Icon01_AIChatbot";
+import { AIChatbotIcon } from "r3f-3d-icons";
 
 function MyApp() {
   return (
     <Canvas camera={{ position: [5, 4, 6] }}>
       <ambientLight intensity={0.5} />
-      <Icon01_AIChatbot 
+      <AIChatbotIcon 
         primaryColor="#7c3aed" 
         accentColor="#10b981" 
         scale={1.2}
@@ -45,7 +45,7 @@ You can easily bind these props to a state manager (like Zustand, Redux, or Reac
 const { primary, accent } = useMyThemeStore();
 
 return (
-  <Icon22_LockSystem 
+  <LockSystemIcon 
     primaryColor={primary} 
     accentColor={accent} 
   />

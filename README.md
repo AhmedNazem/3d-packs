@@ -1,117 +1,84 @@
-# 🚀 AI SaaS Animated 3D Icons Pack (React Edition)
+# r3f-3d-icons
 
-Welcome to the **AI SaaS 3D Icons Pack** – a premium collection of 30 modern, animated 3D icons designed specifically for AI tools, SaaS platforms, and modern dashboards. 
+30 animated, themeable 3D icons for [React Three Fiber](https://github.com/pmndrs/react-three-fiber), built from code with no model files.
 
-This pack isn't just a collection of static images; it's a complete **Interactive 3D Vault** built entirely from the ground up using React Three Fiber (R3F) and mathematical procedural geometry. You can drop these scalable, animatable, and highly customizable React components directly into your web applications with practically zero impact on load times.
+![Six of the icons animating](docs-assets/demo.gif)
 
----
+**[Live demo](https://3d-packs.vercel.app)**: browse all 30 icons and change the colors, lighting and animation speed.
 
-## 📖 Documentation
+## Install
 
-For full details on architecture, design guidelines, and API reference, please see our **[Documentation Suite](./documentation/index.md)**.
+```bash
+npm install r3f-3d-icons three @react-three/fiber @react-three/drei
+```
 
-- [**Technical Architecture**](./documentation/architecture.md)
-- [**Design System**](./documentation/design-system.md)
-- [**API Reference**](./documentation/api-reference.md)
-- [**Asset Inventory**](./documentation/inventory.md)
-- [**Getting Started**](./documentation/getting-started.md)
+Requires React 19, `@react-three/fiber` 9, `@react-three/drei` 10 and `three` 0.159 or newer. Developed and tested with `three` 0.183.
 
-
----
-
-## ✨ Key Features
-
-- **30 High-Quality 3D Icons**: Covers 4 essential categories (AI/Core, SaaS/Dashboard, Security, and Data/Business).
-- **100% Procedural Code**: Zero heavy `.glb` files, zero `.png` images, and zero external dependencies! Every icon is built mathematically using React Three Fiber.
-- **Ultra Lightweight**: The entire pack is incredibly small (~220 KB), ensuring blazing fast load times for your users.
-- **Dynamic Theming**: Easily customize colors, scaling, and animation intensity via simple React props (e.g., `primaryColor`, `accentColor`, `wobbleIntensity`).
-- **Smooth Animations**: Built-in, high-performance floating, rotating, and pulsing animations powered by `useFrame`.
-- **Interactive Web Vault Showcase**: A beautiful glassmorphism-style dashboard to preview and interact with all 30 icons locally.
-
----
-
-## 📦 What's Inside?
-
-### The 30 Icons
-1. **🤖 AI / Core:** AI Chatbot Assistant, Robot Head, Neural Network, AI CPU, AI Chip, ML Flow, Data Sync, Automation Gear, Voice Assistant, AI Cloud.
-2. **💻 SaaS / Dashboard:** Analytics Dashboard, User Profile, Notification Bell, Sliders Control, Widget Card, Calendar, Email Inbox, Team Collaboration, Task Checklist, File Upload.
-3. **🔐 Security:** Secure Shield, Lock System, Password Key, Firewall, Encrypted Folder.
-4. **📊 Data / Business:** Bar Chart, Pie Chart, Growth Arrow, Database, Server Node.
-
-### 🗂️ Project Structure Walkthrough
-
-For developers integrating the icons into their codebase, here's where to find everything:
-
-- `/src/components/icons/` - **The Core Assets:** Contains the 30 standardized R3F React components. This is where you grab the `.tsx` files for your project.
-- `/src/components/objects/` - **Modular Geometry:** Sub-components and procedural geometry functions used to mathematically construct the icons.
-- `/src/components/ui/` - **Showcase UI:** The glassmorphism overlay and theme control panel used in the demo vault.
-- `/documentation/` - **The Knowledge Base:** Detailed guides for integration, customization, architecture, and performance tuning. 
-
----
-
-## 🚀 Getting Started (Run the Vault locally)
-
-If you want to run the Interactive Web Vault locally or start building with the library:
-
-1. **Install dependencies:**
-   ```bash
-   pnpm install
-   # or npm install / yarn install
-   ```
-
-2. **Run the development server:**
-   ```bash
-   pnpm run dev
-   # or npm run dev / yarn dev
-   ```
-
-3. **Open the vaulted showcase:**
-   Navigate to `http://localhost:5173` in your browser to explore the interactive 3D vault and test out different color themes.
-
----
-
-## 👩‍💻 How to Use an Icon in Your React App
-
-It's as simple as importing the component and dropping it inside a `<Canvas>` from `@react-three/fiber`.
+## Quick start
 
 ```tsx
-import { Canvas } from '@react-three/fiber';
-import { Environment, Float } from '@react-three/drei';
-import Icon30_APIIntegration from './components/icons/Icon30_APIIntegration';
+import { Canvas } from '@react-three/fiber'
+import { DatabaseIcon } from 'r3f-3d-icons'
 
-function App() {
+export function App() {
   return (
-    <div style={{ width: '100vw', height: '100vh' }}>
-      <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-        {/* Environment lighting is required for the glossy plastic look! */}
-        <Environment preset="city" />
-        
-        <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
-           <Icon30_APIIntegration 
-             primaryColor="#3b82f6"   // Blue
-             accentColor="#ec4899"    // Pink
-             wobbleIntensity={1.5}
-           />
-        </Float>
+    <div style={{ height: 400 }}>
+      <Canvas camera={{ position: [3, 2, 5], fov: 45 }}>
+        <ambientLight intensity={1} />
+        <directionalLight position={[5, 8, 5]} intensity={2} />
+        <DatabaseIcon primaryColor="#3b82f6" accentColor="#10b981" />
       </Canvas>
     </div>
-  );
+  )
 }
 ```
 
-### Universal Props
-Every icon in the pack shares a consistent API for effortless customization:
-- `primaryColor` (string): Changes the main body color.
-- `accentColor` (string): Changes the secondary/glow features.
-- `animationIntensity` (number): Scales the speed/range of built-in continuous animations.
-- `scale` (number): Adjusts the base size of the icon.
+The icons must be inside a `<Canvas>`. For the glossy, glowing look of the demo, add drei's `<Environment preset="studio" />` and a `Bloom` pass from `@react-three/postprocessing`. See [ShowcaseScene.tsx](src/scenes/ShowcaseScene.tsx).
 
----
+## Icons
 
-## 📄 License & Usage
+![All 30 icons](docs-assets/all-icons.png)
 
-Please refer to the enclosed License documentation for details on commercial use, redistribution, and attribution. Ensure you are abiding by the license tier you purchased.
+| Category | Components |
+| --- | --- |
+| AI | `AIChatbotIcon` `RobotHeadIcon` `NeuralNetworkIcon` `AIBrainCPUIcon` `AIChipIcon` `MachineLearningIcon` `SyncDataIcon` `AutomationGearIcon` `VoiceAssistantIcon` `AICloudModelIcon` |
+| Dashboard | `AnalyticsDashboardIcon` `UserProfileIcon` `NotificationBellIcon` `SlidersControlIcon` `WidgetCardIcon` `CalendarIcon` `EmailInboxIcon` `TeamCollaborationIcon` `TaskChecklistIcon` `FileUploadIcon` |
+| Security | `SecureShieldIcon` `LockSystemIcon` `PasswordKeyIcon` `FirewallIcon` `EncryptedFolderIcon` |
+| Data | `BarChartIcon` `PieChartIcon` `GrowthArrowIcon` `DatabaseIcon` `ServerNodeIcon` |
 
---- 
+## Props
 
-*Enjoy building fast, modern digital experiences with the AI SaaS 3D Icons Pack!*
+| Prop | Type | Description |
+| --- | --- | --- |
+| `primaryColor` | `string` | Main body color |
+| `accentColor` | `string` | Glowing and secondary parts |
+| `color3`, `color4` | `string` | Extra colors, used by the pie chart, bell, sliders, checklist and server icons |
+| `scale` | `number` | Size multiplier |
+| `animationIntensity` | `number` | Animation speed multiplier, default `1` |
+
+Default colors and scale differ between icons.
+
+## Good to know
+
+- All 30 icons together are about 220 KB of JavaScript (36 KB gzipped), plus the peer dependencies.
+- `AIBrainCPUIcon`, `AIChipIcon` and `CalendarIcon` draw text with drei's `<Text>`, which downloads a font from a CDN at runtime.
+- 23 icons render their own contact shadow, an extra render pass each. Keep the number of icons per canvas small.
+- Some parts have fixed colors, such as the avatars in `TeamCollaborationIcon` and the platform under icons 20 to 30.
+- Each icon is a live 3D scene. For small static icons in a toolbar, SVG is a better choice.
+
+## Examples
+
+```bash
+npm install
+npm run dev
+```
+
+Then open [the basic example](examples/basic/main.tsx) at `http://localhost:5173/examples/basic/` or [the gallery](examples/gallery/main.tsx) at `http://localhost:5173/examples/gallery/`.
+
+## Contributing
+
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has setup steps and a list of good first issues. More detail is in the [documentation](documentation/index.md).
+
+## License
+
+[MIT](LICENSE) (c) Ahmed Nadhim Obaed

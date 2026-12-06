@@ -5,7 +5,7 @@ This guide will walk you through setting up the **AI SaaS 3D Icons Pack** projec
 ## 📋 Prerequisites
 
 Before you begin, ensure you have the following installed:
-- **Node.js** (v18.0.0 or higher)
+- **Node.js** (v22.12 or higher)
 - **npm** or **yarn**
 - A modern browser with **WebGL 2.0** support (Chrome, Firefox, Edge, or Safari)
 
@@ -13,8 +13,8 @@ Before you begin, ensure you have the following installed:
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-repo/animated-3d-icons-pack.git
-   cd animated-3d-icons-pack
+   git clone https://github.com/AhmedNazem/3d-packs.git
+   cd 3d-packs
    ```
 
 2. **Install dependencies**:
@@ -40,8 +40,8 @@ To add a new icon to the pack, follow these steps:
 1. **Create a new file** in `src/components/icons/` (e.g., `Icon31_NewAsset.tsx`).
 2. **Implement the `IconProps` interface**.
 3. **Build the geometry** using R3F primitives (`<mesh>`, `<RoundedBox>`, etc.).
-4. **Export the component** and add it to the `src/components/icons/index.ts` barrel file.
-5. **Register the icon** in the `ShowcaseScene.tsx` switch statement to preview it.
+4. **Export the component** from `src/components/icons/index.ts` and, with its public name, from `src/index.ts`.
+5. **Register the icon** in `src/lib/iconRegistry.ts` and the `ShowcaseScene.tsx` switch statement to preview it.
 
 ## 🏗️ Building for Production
 
@@ -57,12 +57,11 @@ The output will be generated in the `dist/` directory, ready to be deployed to a
 
 To use these icons in an external project:
 
-1. **Copy the `src/components/icons` folder** to your new project.
-2. **Install the required peer dependencies**:
+1. **Install the package and its peer dependencies**:
    ```bash
-   npm install three @types/three @react-three/fiber @react-three/drei gsap
+   npm install r3f-3d-icons three @react-three/fiber @react-three/drei
    ```
-3. **Import and render** as documented in the [API Reference](./api-reference.md).
+2. **Import and render** as documented in the [API Reference](./api-reference.md).
 
 ---
 

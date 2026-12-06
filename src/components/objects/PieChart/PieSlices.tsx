@@ -49,7 +49,9 @@ export function PieSlices({ primaryColor, accentColor, color3, color4, animation
   const colors = [primaryColor, accentColor, color3, color4];
 
   useFrame(({ clock }, delta) => {
-    if (progressRef.current < 1) {
+    if (reducedMotion) {
+      progressRef.current = 1; // skip the mount animation: few frames may ever be rendered
+    } else if (progressRef.current < 1) {
       progressRef.current = Math.min(1, progressRef.current + delta * 0.85);
     }
     const t = clock.elapsedTime * animationIntensity;

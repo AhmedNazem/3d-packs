@@ -58,7 +58,9 @@ export function ArrowBody({ primaryColor, accentColor, animationIntensity }: Arr
   }, []);
 
   useFrame(({ clock }, delta) => {
-    if (progressRef.current < 1) {
+    if (reducedMotion) {
+      progressRef.current = 1; // skip the mount animation: few frames may ever be rendered
+    } else if (progressRef.current < 1) {
       progressRef.current = Math.min(1, progressRef.current + delta * 1.2);
     }
     const eased = 1 - Math.pow(1 - progressRef.current, 3);
